@@ -6,7 +6,6 @@
 // description: B站热门视频列表与详情
 // sourceUrl: https://www.bilibili.com/v/popular
 // categories: video
-// tags: hot,bilibili
 // languages: zh-Hans
 // contentRating: safe
 // minRuntimeVersion: 1.7.0

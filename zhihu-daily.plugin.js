@@ -6,7 +6,6 @@
 // description: 知乎日报每日精选
 // sourceUrl: https://daily.zhihu.com
 // categories: news
-// tags: daily,zhihu
 // languages: zh-Hans
 // contentRating: safe
 // minRuntimeVersion: 1.7.0

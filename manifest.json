@@ -10,10 +10,6 @@
       "categories": [
         "video"
       ],
-      "tags": [
-        "hot",
-        "bilibili"
-      ],
       "languages": [
         "zh-Hans"
       ],
@@ -31,10 +27,6 @@
       "categories": [
         "code"
       ],
-      "tags": [
-        "trending",
-        "github"
-      ],
       "languages": [
         "zh-Hans"
       ],
@@ -51,10 +43,6 @@
       "sourceUrl": "https://daily.zhihu.com",
       "categories": [
         "news"
-      ],
-      "tags": [
-        "daily",
-        "zhihu"
       ],
       "languages": [
         "zh-Hans"

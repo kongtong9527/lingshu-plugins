@@ -6,7 +6,6 @@
 // description: GitHub 趋势仓库
 // sourceUrl: https://github.com/trending
 // categories: code
-// tags: trending,github
 // languages: zh-Hans
 // contentRating: safe
 // minRuntimeVersion: 1.7.0
