@@ -124,6 +124,7 @@ repository under `skills/lingshu-plugin-dev/`.
 | `id` | yes | Stable plugin identifier. Must match the plugin's metadata header and `<id>.plugin.js`. |
 | `name` | yes | Display name shown by the host. |
 | `version` | yes | Semver-ish version string. A higher version in the manifest is what makes a host offer an update. |
+| `updatedAt` | yes | Last plugin update date (`YYYY-MM-DD`). Bump whenever the plugin is updated. |
 | `author` | yes | Author or maintainer name. |
 | `description` | yes | One-line description. Must match the plugin's metadata header. |
 | `sourceUrl` | yes | The site the plugin reads (a public URL). |
@@ -143,6 +144,7 @@ is imported directly:
 // id: github-trending
 // name: GitHub 趋势
 // version: 1.0.3
+// updatedAt: 2026-11-28
 // author: lingshu
 // description: GitHub 趋势仓库
 // sourceUrl: https://github.com/trending
@@ -200,4 +202,4 @@ Each repository is an independent snapshot with its own license; none of them co
 
 ---
 
-Snapshot: `2026-12-14` · snapshot tag `v0.1.506`
+Snapshot: `2026-12-18` · snapshot tag `v0.1.521`

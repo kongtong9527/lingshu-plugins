@@ -2,6 +2,7 @@
 // id: bilibili-hot
 // name: B站热门
 // version: 1.0.2
+// updatedAt: 2026-11-28
 // author: lingshu
 // description: B站热门视频列表与详情
 // sourceUrl: https://www.bilibili.com/v/popular

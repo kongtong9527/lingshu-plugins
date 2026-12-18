@@ -55,6 +55,7 @@ for (const p of m.plugins) {
   }
   if (!Array.isArray(p.languages) || p.languages.length === 0) { console.error(`${p.id}: languages 必须非空`); bad++ }
   if (!p.minRuntimeVersion) { console.error(`${p.id}: 缺 minRuntimeVersion`); bad++ }
+  if (!/^\d{4}-\d{2}-\d{2}$/.test(p.updatedAt || "")) { console.error(`${p.id}: updatedAt 须为 YYYY-MM-DD`); bad++ }
 }
 if (bad) process.exit(1)
 console.log(`manifest.json OK（${m.plugins.length} 个插件）`)
@@ -75,8 +76,8 @@ node /path/to/lingshu-runtime/dist/index.js run github-trending list --dir . \
 
 - [ ] 站点可匿名访问（无 Cookie 可取得列表页），你在 PR 里说明这一点；
 - [ ] 单文件 `<id>.plugin.js`，自包含，不 `require` 外部模块，只经 `$lib` 访问外部能力；
-- [ ] 顶部 `// ==Plugin== … // ==EndPlugin==` 元数据头完整（`id` / `name` / `version` / `description` /
-      `sourceUrl` / `categories` / `languages` / `contentRating` / `minRuntimeVersion` 必填），
+- [ ] 顶部 `// ==Plugin== … // ==EndPlugin==` 元数据头完整（`id` / `name` / `version` / `updatedAt` /
+      `description` / `sourceUrl` / `categories` / `languages` / `contentRating` / `minRuntimeVersion` 必填），
       且与 `manifest.json` 条目**逐字段一致**（`fileUrl` 除外，它只写在清单里）；
 - [ ] `module.exports` 导出 `id` / `name` / `version`；
 - [ ] `manifest.json` 追加一条，**`contentRating: "safe"`**；源码默认按 `<id>.plugin.js`，外部地址写

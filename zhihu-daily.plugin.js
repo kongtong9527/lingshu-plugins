@@ -2,6 +2,7 @@
 // id: zhihu-daily
 // name: 知乎日报
 // version: 1.0.3
+// updatedAt: 2026-11-28
 // author: lingshu
 // description: 知乎日报每日精选
 // sourceUrl: https://daily.zhihu.com

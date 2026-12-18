@@ -2,6 +2,7 @@
 // id: github-trending
 // name: GitHub 趋势
 // version: 1.0.3
+// updatedAt: 2026-11-28
 // author: lingshu
 // description: GitHub 趋势仓库
 // sourceUrl: https://github.com/trending

@@ -113,6 +113,7 @@ node /path/to/lingshu-runtime/dist/index.js run zhihu-daily detail https://examp
 | `id` | 是 | 稳定插件标识，必须与插件元数据头和 `<id>.plugin.js` 文件名一致。 |
 | `name` | 是 | 宿主展示名。 |
 | `version` | 是 | 版本串；manifest 里的版本更高时宿主会提示更新。 |
+| `updatedAt` | 是 | 插件最后更新日期（`YYYY-MM-DD`）；每次更新插件时同步修改。 |
 | `author` | 是 | 作者/维护者。 |
 | `description` | 是 | 一句话描述，必须与插件元数据头一致。 |
 | `sourceUrl` | 是 | 插件读取的站点（公开 URL）。 |
@@ -131,6 +132,7 @@ node /path/to/lingshu-runtime/dist/index.js run zhihu-daily detail https://examp
 // id: github-trending
 // name: GitHub 趋势
 // version: 1.0.3
+// updatedAt: 2026-11-28
 // author: lingshu
 // description: GitHub 趋势仓库
 // sourceUrl: https://github.com/trending
@@ -184,4 +186,4 @@ MIT，见 [LICENSE](LICENSE)。随仓分发的第三方材料、插件经 `$lib`
 
 ---
 
-快照：`2026-12-14` · 快照 tag `v0.1.506`
+快照：`2026-12-18` · 快照 tag `v0.1.521`

@@ -65,6 +65,16 @@ jobs:
           const isFileUrl = (value) =>
             isHttp(value) ||
             (!value.includes("://") && !/^[a-zA-Z][a-zA-Z0-9+.-]*:/.test(value) && value.endsWith(".plugin.js"));
+          const isValidDate = (value) => {
+            const match = /^(\d{4})-(\d{2})-(\d{2})$/.exec(value);
+            if (!match) return false;
+            const year = Number(match[1]);
+            const month = Number(match[2]);
+            const day = Number(match[3]);
+            if (month < 1 || month > 12 || day < 1 || day > 31) return false;
+            const date = new Date(Date.UTC(year, month - 1, day));
+            return date.getUTCFullYear() === year && date.getUTCMonth() === month - 1 && date.getUTCDate() === day;
+          };
           const list = (value) => (value ? value.split(",").map((part) => part.trim()).filter(Boolean) : []);
           const headerOf = (code) => {
             const match = code.match(/\/\/ ==Plugin==\r?\n([\s\S]*?)\/\/ ==EndPlugin==/);
@@ -96,7 +106,7 @@ jobs:
           }
 
           const listed = new Set();
-          const required = ["id", "name", "version", "author", "description", "sourceUrl", "minRuntimeVersion"];
+          const required = ["id", "name", "version", "updatedAt", "author", "description", "sourceUrl", "minRuntimeVersion"];
 
           manifest.plugins.forEach((plugin, index) => {
             const at = "plugins[" + index + "]" + (plugin && plugin.id ? " (" + plugin.id + ")" : "");
@@ -108,6 +118,10 @@ jobs:
             required.forEach((key) => {
               if (!text(plugin[key])) fail(at + ": field \"" + key + "\" is missing or empty");
             });
+
+            if (text(plugin.updatedAt) && !isValidDate(plugin.updatedAt)) {
+              fail(at + ": updatedAt must be a valid YYYY-MM-DD calendar date");
+            }
 
             if (!Array.isArray(plugin.categories) || plugin.categories.length === 0) {
               fail(at + ": categories must be a non-empty array");
@@ -163,7 +177,7 @@ jobs:
               if (!header) {
                 fail(at + ": plugin file has no // ==Plugin== header: " + fileName);
               } else {
-                ["id", "name", "version", "author", "description", "sourceUrl", "contentRating", "minRuntimeVersion", "iconUrl"].forEach((key) => {
+                ["id", "name", "version", "updatedAt", "author", "description", "sourceUrl", "contentRating", "minRuntimeVersion", "iconUrl"].forEach((key) => {
                   if ((plugin[key] ?? null) !== (header[key] ?? null)) {
                     fail(at + ": " + key + " differs between manifest and plugin header (manifest=" + JSON.stringify(plugin[key] ?? null) + ", header=" + JSON.stringify(header[key] ?? null) + ")");
                   }
