@@ -9,7 +9,7 @@
 // categories: code
 // languages: zh-Hans
 // contentRating: safe
-// minRuntimeVersion: 1.7.0
+// minRuntimeVersion: 1.8.0
 // iconUrl: https://github.githubassets.com/images/modules/logos_page/GitHub-Mark.png
 // ==EndPlugin==
 

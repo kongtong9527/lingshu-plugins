@@ -9,7 +9,7 @@
 // categories: news
 // languages: zh-Hans
 // contentRating: safe
-// minRuntimeVersion: 1.7.0
+// minRuntimeVersion: 1.8.0
 // iconUrl: https://www.google.com/s2/favicons?domain=zhihu.com&sz=256
 // ==EndPlugin==
 
